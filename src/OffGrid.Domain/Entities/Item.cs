@@ -20,11 +20,9 @@ public abstract class Item
         AddedOn = addedOn;
     }
     
-    public void UpdateItem(string name, double weightGrams, ItemCondition condition)
+    public void Rename(string name)
     {
         SetName(name);
-        SetWeightGrams(weightGrams);
-        UpdateCondition(condition);
     }
     
     public void UpdateCondition(ItemCondition condition)
@@ -43,7 +41,7 @@ public abstract class Item
         Name = name;
     }
     
-    private void SetWeightGrams(double weightGrams)
+    protected void SetWeightGrams(double weightGrams)
     {
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(weightGrams, 0);
         WeightGrams = weightGrams;

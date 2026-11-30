@@ -29,4 +29,8 @@ public class FoodItem : Item
         return DaysUntilExpiry(day) < 0;
     }
     
+    public void UpdateWeightGrams(double weightGrams)
+    {
+        SetWeightGrams(weightGrams);
+    }
 }
