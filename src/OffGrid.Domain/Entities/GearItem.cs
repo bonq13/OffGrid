@@ -10,6 +10,8 @@ public class GearItem : Item
                               or ItemCategory.Shelter
                               or ItemCategory.Cordage;
     
+    public DateOnly? LastServiceDate { get; private set; }
+    
     public GearItem(string name, double weightGrams, ItemCategory category, DateOnly addedOn)
         : base(name, weightGrams, EnsureGearCategory(category), addedOn)
     { }
@@ -18,6 +20,25 @@ public class GearItem : Item
     {
         ItemCategory validCategory = EnsureGearCategory(category);
         SetCategory(validCategory);
+    }
+
+    public void RecordService(DateOnly serviceDate, DateOnly today)
+    {
+        ArgumentOutOfRangeException.ThrowIfGreaterThan(serviceDate, today);
+        if (LastServiceDate.HasValue)
+        {
+            ArgumentOutOfRangeException.ThrowIfLessThan(serviceDate, LastServiceDate.Value);
+        }
+        LastServiceDate = serviceDate;
+    }
+
+    public int? DaysSinceService(DateOnly today)
+    {
+        if (LastServiceDate.HasValue)
+        {
+            return today.DayNumber - LastServiceDate.Value.DayNumber;
+        }
+        return null;
     }
     
     private static ItemCategory EnsureGearCategory(ItemCategory category)
