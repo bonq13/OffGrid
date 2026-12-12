@@ -46,4 +46,9 @@ public abstract class Item
         ArgumentOutOfRangeException.ThrowIfLessThanOrEqual(weightGrams, 0);
         WeightGrams = weightGrams;
     }
+
+    protected void SetCategory(ItemCategory category)
+    {
+        Category = category;
+    }
 }
