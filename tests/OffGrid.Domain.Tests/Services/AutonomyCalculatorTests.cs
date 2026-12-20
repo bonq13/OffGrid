@@ -1,4 +1,5 @@
 using OffGrid.Domain.Entities;
+using OffGrid.Domain.Enums;
 using OffGrid.Domain.Services;
 
 namespace OffGrid.Domain.Tests.Services;
@@ -138,5 +139,49 @@ public class AutonomyCalculatorTests
         
         Assert.Throws<ArgumentOutOfRangeException>(() => AutonomyCalculator.CalculateTotalWaterDays(waterItems, dailyWaterLitersNeeded));
     }
+
+    [Theory]
+    [InlineData(0, AlertPriority.Critical)]
+    [InlineData(1, AlertPriority.Critical)]
+    [InlineData(2, AlertPriority.High)]
+    [InlineData(3, AlertPriority.High)]
+    [InlineData(4, AlertPriority.Medium)]
+    [InlineData(7, AlertPriority.Medium)]
+    [InlineData(8, AlertPriority.Low)]
+    [InlineData(14, AlertPriority.Low)]
+    [InlineData(15, null)]
+    public void GetFoodAlertPriority_ForDays_ReturnsExpectedPriority(int foodDays, AlertPriority? expectedPriority)
+    {
+        var priority = AutonomyCalculator.GetFoodAlertPriority(foodDays);
+        Assert.Equal(expectedPriority, priority);
+    }
     
+    [Theory]
+    [InlineData(0, AlertPriority.Critical)]
+    [InlineData(1, AlertPriority.Critical)]
+    [InlineData(3, AlertPriority.Critical)]
+    [InlineData(4, AlertPriority.High)]
+    [InlineData(7, AlertPriority.High)]
+    [InlineData(8, AlertPriority.Medium)]
+    [InlineData(10, AlertPriority.Medium)]
+    [InlineData(11, AlertPriority.Low)]
+    [InlineData(14, AlertPriority.Low)]
+    [InlineData(15, null)]
+    public void GetWaterAlertPriority_ForDays_ReturnsExpectedPriority(int waterDays, AlertPriority? expectedPriority)
+    {
+        var priority = AutonomyCalculator.GetWaterAlertPriority(waterDays);
+        Assert.Equal(expectedPriority, priority);
+    }
+
+    [Fact]
+    public void GetFoodAlertPriority_WithNegativeDays_Throws()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => AutonomyCalculator.GetFoodAlertPriority(-1));
+    }
+    
+    [Fact]
+    public void GetWaterAlertPriority_WithNegativeDays_Throws()
+    {
+        Assert.Throws<ArgumentOutOfRangeException>(() => AutonomyCalculator.GetWaterAlertPriority(-1));
+    }
 }
