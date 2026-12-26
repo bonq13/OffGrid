@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:18
+    container_name: offgrid-db
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: gnu8p£L6fh=1
+      POSTGRES_DB: offgrid
+    ports:
+      - "5432:5432"
+    volumes:
+      - offgrid-db-data:/var/lib/postgresql
+
+volumes:
+  offgrid-db-data:
