@@ -116,7 +116,7 @@ public class BackpackTests
         backpack.Remove(knife.Id);
         
         //Assert
-        Assert.Equal(1, backpack.Items.Count);
+        Assert.Single(backpack.Items);
         Assert.Equal(1700, backpack.TotalWeightGrams);
     }
 
