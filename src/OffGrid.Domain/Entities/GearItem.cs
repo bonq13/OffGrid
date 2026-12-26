@@ -1,14 +1,11 @@
 using OffGrid.Domain.Enums;
+using OffGrid.Domain.Rules;
 
 namespace OffGrid.Domain.Entities;
 
 public class GearItem : Item
 {
-    public bool IsPartOf5C => Category is ItemCategory.CuttingTool 
-                              or ItemCategory.FireStarter 
-                              or ItemCategory.WaterContainer 
-                              or ItemCategory.Shelter
-                              or ItemCategory.Cordage;
+    public bool IsPartOf5C => FiveCRule.IsFiveCCategory(Category);
     
     public DateOnly? LastServiceDate { get; private set; }
     

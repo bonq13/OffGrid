@@ -10,5 +10,4 @@
   <Folder Name="/tests/">
     <Project Path="tests/OffGrid.Domain.Tests/OffGrid.Domain.Tests.csproj" />
   </Folder>
-  <Project Path="OffGrid/OffGrid.csproj" />
 </Solution>
