@@ -12,5 +12,10 @@ public class OffGridDbContext : DbContext
     
     public DbSet<Item> Items => Set<Item>();
     public DbSet<Backpack> Backpacks => Set<Backpack>();
+
+    protected override void OnModelCreating(ModelBuilder modelBuilder)
+    {
+        modelBuilder.ApplyConfigurationsFromAssembly(typeof(OffGridDbContext).Assembly);
+    }
     
 }
