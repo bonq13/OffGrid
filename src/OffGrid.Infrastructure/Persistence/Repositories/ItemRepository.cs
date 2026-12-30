@@ -15,7 +15,7 @@ public class ItemRepository : IItemRepository
     
     public async Task<Item?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
     {
-        return await _context.Items.FindAsync(new object[] { id }, cancellationToken);
+        return await _context.Items.FirstOrDefaultAsync(i => i.Id == id, cancellationToken);
     }
     
     public async Task<IReadOnlyList<Item>> GetAllAsync(CancellationToken cancellationToken = default)
