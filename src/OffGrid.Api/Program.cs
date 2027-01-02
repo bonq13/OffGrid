@@ -1,5 +1,5 @@
-using OffGrid.Application.Repositories;
-using OffGrid.Contracts;
+using OffGrid.Application;
+using OffGrid.Application.Services;
 using OffGrid.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -12,6 +12,7 @@ var connectionString = builder.Configuration.GetConnectionString("OffGrid")
                        ?? throw new InvalidOperationException("Connection string 'OffGrid' is not configured");
 
 builder.Services.AddInfrastructure(connectionString);
+builder.Services.AddApplication();
 
 var app = builder.Build();
 
@@ -33,21 +34,10 @@ app.MapGet("/api/ping", () =>
     };
 });
 
-app.MapGet("/api/backpacks", async (IBackpackRepository repository, CancellationToken cancellationToken) =>
+app.MapGet("/api/backpacks", async (BackpackService backpackService, CancellationToken cancellationToken) =>
 {
-    var backpacks = await repository.GetAllAsync(cancellationToken);
-
-    var response = backpacks
-        .Select(b => new BackpackSummaryResponse(
-            b.Id, 
-            b.Name,
-            b.CapacityLiters,
-            b.TotalWeightGrams,
-            b.Items.Count,
-            b.GetMissingFiveCCategories().Select(c => c.ToString()).ToList()))
-        .ToList();
-
-    return Results.Ok(response);
+    var backpacks = await backpackService.GetAllAsync(cancellationToken);
+    return Results.Ok(backpacks);
 });
 
 app.Run();

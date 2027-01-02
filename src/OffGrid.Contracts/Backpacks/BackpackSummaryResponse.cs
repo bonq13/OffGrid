@@ -1,4 +1,4 @@
-namespace OffGrid.Contracts;
+namespace OffGrid.Contracts.Backpacks;
 
 public record BackpackSummaryResponse(
     Guid Id,
