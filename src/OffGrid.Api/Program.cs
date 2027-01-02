@@ -1,8 +1,15 @@
+using OffGrid.Infrastructure;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
+
+var connectionString = builder.Configuration.GetConnectionString("OffGrid")
+                       ?? throw new InvalidOperationException("Connection string 'OffGrid' is not configured");
+
+builder.Services.AddInfrastructure(connectionString);
 
 var app = builder.Build();
 

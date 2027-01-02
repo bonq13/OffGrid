@@ -19,3 +19,4 @@ obj/
 _ReSharper*/
 [Rr]eSharper*/
 *.resharper.user
+.env

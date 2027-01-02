@@ -9,5 +9,6 @@
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/OffGrid.Domain.Tests/OffGrid.Domain.Tests.csproj" />
+    <Project Path="tests/OffGrid.Infrastructure.Tests/OffGrid.Infrastructure.Tests.csproj" />
   </Folder>
 </Solution>
