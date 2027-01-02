@@ -4,3 +4,11 @@ GET {{OffGrid.Api_HostAddress}}/api/ping/
 Accept: application/json
 
 ###
+POST http://localhost:5146/api/backpacks
+Content-Type: application/json
+
+{
+  "name": "Ewakuacyjny",
+  "capacityLiters": -5,
+  "emptyWeightGrams": 1200
+}
