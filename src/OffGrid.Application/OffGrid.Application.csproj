@@ -2,11 +2,11 @@
 
   <ItemGroup>
     <ProjectReference Include="..\OffGrid.Domain\OffGrid.Domain.csproj" />
+    <ProjectReference Include="..\OffGrid.Contracts\OffGrid.Contracts.csproj" />
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Microsoft.EntityFrameworkCore" Version="10.0.16" />
-    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="10.0.4" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
   </ItemGroup>
 
   <PropertyGroup>
