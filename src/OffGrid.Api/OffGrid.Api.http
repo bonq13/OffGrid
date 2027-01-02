@@ -12,3 +12,41 @@ Content-Type: application/json
   "capacityLiters": -5,
   "emptyWeightGrams": 1200
 }
+
+###
+POST http://localhost:5146/api/items/food
+Content-Type: application/json
+
+{
+  "name": "Fasola w puszce",
+  "weightGrams": 400,
+  "caloriesPer100g": 330,
+  "expiryDate": "2027-12-31"
+}
+
+### 
+POST http://localhost:5146/api/items/water
+Content-Type: application/json
+
+{
+  "name": "Butelka wody",
+  "volumeLiters": 1.5,
+  "isPurified": true
+}
+
+###
+POST http://localhost:5146/api/items/gear
+Content-Type: application/json
+
+{
+  "name": "Nóż Mora",
+  "weightGrams": 200,
+  "category": "CuttingTool"
+}
+
+
+###
+GET localhost:5146/api/items
+
+###
+DELETE localhost:5146/api/items/57981dae-ab98-4cf4-b7ee-eb8c396b0e7e

@@ -1,7 +1,7 @@
-using Microsoft.AspNetCore.Http.HttpResults;
 using OffGrid.Application;
 using OffGrid.Application.Services;
 using OffGrid.Contracts.Backpacks;
+using OffGrid.Contracts.Items;
 using OffGrid.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -52,6 +52,38 @@ app.MapPost("/api/backpacks", async (BackpackService backpackService, CreateBack
 {
     var backpack = await backpackService.CreateAsync(request, cancellationToken);
     return Results.Created($"/api/backpacks/{backpack.Id}", backpack);
+});
+
+app.MapGet("/api/items", async (ItemService itemService, CancellationToken cancellationToken) =>
+{
+    var items = await itemService.GetAllAsync(cancellationToken);
+    return Results.Ok(items);
+});
+
+app.MapPost("/api/items/food",
+    async (CreateFoodItemRequest request, ItemService itemService, CancellationToken cancellationToken) =>
+    {
+        var item = await itemService.CreateFoodAsync(request, cancellationToken);
+        return Results.Created($"/api/items/{item.Id}", item);
+    });
+
+app.MapPost("/api/items/water", async (CreateWaterItemRequest request, ItemService itemService, CancellationToken cancellationToken) =>
+{
+    var item = await itemService.CreateWaterAsync(request, cancellationToken);
+    return Results.Created($"/api/items/{item.Id}", item);
+});
+
+app.MapPost("/api/items/gear",
+    async (CreateGearItemRequest request, ItemService itemService, CancellationToken cancellationToken) =>
+    {
+        var item = await itemService.CreateGearAsync(request, cancellationToken);
+        return Results.Created($"/api/items/{item.Id}", item);
+    });
+
+app.MapDelete("/api/items/{id:guid}", async (ItemService itemService, Guid id, CancellationToken cancellationToken) =>
+{
+    var deleted = await itemService.DeleteAsync(id, cancellationToken);
+    return deleted ? Results.NoContent() : Results.NotFound();
 });
 
 app.Run();
