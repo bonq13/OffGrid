@@ -1,3 +1,5 @@
+using OffGrid.Application.Repositories;
+using OffGrid.Contracts;
 using OffGrid.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -29,6 +31,23 @@ app.MapGet("/api/ping", () =>
         status = "ok",
         app = "OffGrid"
     };
+});
+
+app.MapGet("/api/backpacks", async (IBackpackRepository repository, CancellationToken cancellationToken) =>
+{
+    var backpacks = await repository.GetAllAsync(cancellationToken);
+
+    var response = backpacks
+        .Select(b => new BackpackSummaryResponse(
+            b.Id, 
+            b.Name,
+            b.CapacityLiters,
+            b.TotalWeightGrams,
+            b.Items.Count,
+            b.GetMissingFiveCCategories().Select(c => c.ToString()).ToList()))
+        .ToList();
+
+    return Results.Ok(response);
 });
 
 app.Run();
